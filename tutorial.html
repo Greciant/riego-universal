@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Los textos del programa van en <b class="t">: tests/test_tutorial.py comprueba que existan y que no falte ningún botón.
+     Las imágenes tutorial_*.png las rehace herramientas/tutorial/capturas.sh y «Novedades» sale de las notas de cada versión. -->
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo usar Riego Universal, paso a paso</title>
+<meta name="description" content="Tutorial con imágenes: de la descarga del datalogger al informe de riego en Excel y en el celular.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#060a13"><link rel="canonical" href="https://greciant.github.io/riego-universal/tutorial.html"><link rel="icon" href="imagenes/logo.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://greciant.github.io/riego-universal/tutorial.html"><meta property="og:title" content="Cómo usar Riego Universal, paso a paso"><meta property="og:description" content="De la descarga del datalogger al informe, con imágenes."><meta property="og:image" content="https://greciant.github.io/riego-universal/imagenes/tarjeta_social.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#060a13;color:#d3deeb;font:18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:860px;margin:auto;padding:0 22px}
+.l{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:19px;color:#fff;text-decoration:none;margin-top:28px}
+h1{font-size:clamp(36px,7vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:750;color:#fff;margin:38px 0 16px}
+a{color:#6ee7b7}a:focus-visible,summary:focus-visible,.x:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.b{display:inline-block;background:#6ee7b7;color:#04261b;font-weight:750;font-size:19px;text-decoration:none;padding:15px 30px;border-radius:40px;margin-top:26px}.b:hover{background:#a7f3d0}
+small{display:block;margin-top:14px;font-size:15px;color:#9fb0c5}
+nav{margin:40px 0 0;padding:22px 26px;border:1px solid #ffffff1f;border-radius:18px}nav b{color:#fff}nav ul{columns:2;column-gap:34px;list-style:none;padding:0;margin-top:8px}nav li{break-inside:avoid;margin:0;padding:5px 0}
+section{scroll-margin-top:16px;padding-top:64px}
+h2{font-size:clamp(26px,4.6vw,36px);letter-spacing:-.02em;line-height:1.2;color:#fff;margin-bottom:16px}h2 i{font-style:normal;color:#6ee7b7;margin-right:.4em}
+h3{font-size:20px;color:#fff;margin:30px 0 6px}p+p,ul+p,ol+p{margin-top:14px}table+p,figure+p{margin-top:26px}
+ol,ul{padding-left:24px;margin-top:12px}li{margin:9px 0;padding-left:4px}li::marker{color:#6ee7b7;font-weight:700}
+b{color:#fff}.t{font-weight:600;background:#ffffff17;border-radius:6px;padding:0 7px;display:inline-block;line-height:1.45}
+figure{margin-top:26px}img{display:block;max-width:100%;height:auto}figure img{border-radius:12px;box-shadow:0 0 0 1px #ffffff24}
+figcaption{margin-top:10px;font-size:15px;color:#9fb0c5}
+.x{overflow-x:auto;border-radius:12px}.x img{max-width:none;width:1500px}
+.n{margin-top:22px;padding:16px 20px;border-left:3px solid #6ee7b7;background:#10b98117;border-radius:0 12px 12px 0}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:17px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid #ffffff1a}th{color:#fff;white-space:nowrap;font-weight:650}
+details{border-bottom:1px solid #ffffff1f;padding:15px 0}summary{cursor:pointer;color:#fff;font-weight:650}details>:not(summary){margin-top:10px}
+.z{text-align:center;padding:64px 0}footer{border-top:1px solid #ffffff1f;padding:26px 22px 44px;font-size:14px;color:#93a5bc}
+@media(max-width:620px){nav ul{columns:1}th,td{display:block;padding:0}th{padding-top:12px;border:0;white-space:normal}td{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body,header,main{background:#fff;color:#111}h1,h2,h3,b,th,summary{color:#000}.b,nav{display:none}}
+</style></head>
+<body>
+<header><a class="l" href="./"><img src="imagenes/logo.png" width="38" height="38" alt="">Riego Universal</a>
+<h1>Cómo usar el programa, paso a paso</h1>
+<p>De la descarga de tus dataloggers al informe terminado. La primera vez toma unos minutos; después son dos clics.</p>
+<a class="b" href="https://github.com/Greciant/riego-universal/releases/latest/download/ProcesadorRiegoUniversal_Windows.exe">Descargar la demo gratis</a>
+<small>Este tutorial corresponde a la versión 1.7.9. Las imágenes usan datos ficticios.<br><a href="guia-rapida.pdf">Guía rápida en PDF</a>, una hoja para imprimir.</small>
+<nav aria-label="Contenido"><b>Contenido</b><ul>
+<li><a href="#instalar">1. Descarga y abre</a></li><li><a href="#datos">2. Junta tus descargas</a></li><li><a href="#generar">3. Genera el informe</a></li><li><a href="#umbrales">4. Pon los umbrales</a></li><li><a href="#visual">5. Lee el informe visual</a></li><li><a href="#excel">6. Lee el Excel</a></li><li><a href="#enviar">7. Envíalo</a></li>
+<li><a href="#opciones">Opciones y Scholander</a></li><li><a href="#visita">Informe de visita</a></li><li><a href="#sensores">Si cambias un sensor</a></li><li><a href="#licencia">Demo y licencia</a></li><li><a href="#problemas">Problemas frecuentes</a></li><li><a href="#novedades">Novedades</a></li></ul></nav>
+</header>
+<main>
+
+<section id="instalar"><h2><i>1</i>Descarga y abre</h2>
+<ol><li>Descarga el programa en un PC con Windows 10 u 11 de 64 bits.</li>
+<li>Guárdalo en una carpeta tuya, por ejemplo <b>Documentos\Riego</b>. Ahí mismo queda guardada tu configuración.</li>
+<li>Ábrelo con doble clic. No hay que instalar nada.</li>
+<li>La primera vez, lee el aviso de uso y pulsa <b class="t">Aceptar</b>. Con <b class="t">Leer el texto completo</b> ves las condiciones enteras antes de decidir.</li></ol>
+<h3>¿Quieres verlo antes de usar tus archivos?</h3>
+<p>Pulsa <b class="t">Ver un ejemplo</b>. En unos segundos se abre un informe de cuatro cuarteles con datos inventados: uno para regar, uno que se acerca al umbral, uno con exceso de agua y uno en rango. No cambia tus equipos ni tus umbrales, y queda guardado aparte, en «Informes_Riego_Salida\Ejemplo» de tu carpeta personal.</p>
+<div class="n"><p><b>Si Windows muestra un aviso azul,</b> «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de todas formas». Si dice que no se pudo comprobar el editor, pulsa «Ejecutar». Aparece porque el programa es nuevo y no lleva un certificado comercial. <a href="https://github.com/Greciant/riego-universal#-tus-datos-son-tuyos">Cómo comprobar que el archivo es el original</a>.</p></div>
+</section>
+
+<section id="datos"><h2><i>2</i>Junta tus descargas</h2>
+<p>Descarga los datos de tus equipos como siempre, desde ZENTRA Cloud, ZENTRA Utility o ECH2O Utility, y deja los archivos en una sola carpeta. Sirven:</p>
+<ul><li>Excel de METER ZL6 y EM50 (<b>.xlsx</b> y <b>.xls</b>).</li><li>CSV de ZENTRA Cloud.</li><li>Un <b>.zip</b> o <b>.rar</b> con todo adentro, sin descomprimir.</li></ul>
+<p>Si tienes varios campos, usa una subcarpeta para cada uno: el programa las revisa todas y propone el nombre de la carpeta como campo. Dentro de cada campo puedes guardar una carpeta por semana («Los Robles/Semana 51»): el programa usa «Los Robles». Si dos equipos se llaman igual, o uno que ya conocía llega con otro nombre, te avisa. No cambies las columnas de los archivos.</p>
+</section>
+
+<section id="generar"><h2><i>3</i>Genera el informe</h2>
+<ol><li>En el <b>paso 1</b>, pulsa <b class="t">Elegir carpeta…</b> y busca la de tus descargas. Si prefieres elegir los archivos, uno o varios, o un <b>.zip</b>, usa <b class="t">Elegir archivos…</b>.</li>
+<li>El programa los lee y te dice cuántos equipos encontró y de qué fechas. Si algún archivo no sirve, también te dice cuál y por qué.</li>
+<li>En el <b>paso 2</b>, pulsa <b class="t">Generar informe Excel con gráficos</b>, o las teclas Ctrl y Enter. Los informes quedan junto a tus descargas, en «Informes_Generados». Si son de un solo campo, el archivo lleva su nombre; donde ya había un consolidado, se reemplaza ese.</li></ol>
+<figure><img src="imagenes/tutorial_1_elegir.png" width="1040" height="800" alt="Ventana principal con la carpeta elegida y el botón verde Generar informe Excel con gráficos"><figcaption>Dos pasos: elegir las descargas y generar.</figcaption></figure>
+<h3>La primera vez te pregunta por el campo</h3>
+<p>Escribe el nombre del campo una sola vez y vale para todos los equipos nuevos. Si son de más de un campo, pulsa <b class="t">Son de campos distintos…</b> y corrígelos en la lista; si tus archivos no traen el nombre del cuartel, la lista aparece sola para que lo escribas. Termina con <b class="t">Guardar campos</b>: queda guardado y no vuelve a preguntar.</p>
+<figure><img src="imagenes/tutorial_2_campos.png" width="573" height="170" loading="lazy" alt="Ventana que pregunta una sola vez el nombre del campo de los equipos nuevos"></figure>
+<h3>Cuando termina</h3>
+<p>Primero te pregunta si quieres abrir la carpeta con los informes; puedes responder No. Queda <b class="t">✔ Informe listo</b> con tres botones: <b class="t">Abrir informe</b> abre el Excel, <b class="t">Ver informe visual</b> abre la versión para leer rápido o en el celular, y <b class="t">Abrir carpeta</b> muestra los archivos.</p>
+<figure><img src="imagenes/tutorial_3_listo.png" width="1040" height="800" loading="lazy" alt="Ventana principal con el informe listo y los botones para abrirlo"></figure>
+</section>
+
+<section id="umbrales"><h2><i>4</i>Pon los umbrales de cada cuartel</h2>
+<p>Este paso se hace una sola vez y es el que más mejora el informe. Sin umbrales ves las curvas; con ellos, el programa te dice <b>qué cuartel regar</b>.</p>
+<ol><li>Pulsa <b class="t">Equipos y umbrales</b> y elige un equipo de la lista.</li>
+<li>Completa <b class="t">Variedad / Cultivo</b> y las profundidades de las sondas, por ejemplo «30 cm, 60 cm», en el orden de los puertos. Puedes dejar vacío lo que no sepas. Si algo no se entiende, al guardar te dice qué casilla corregir.</li>
+<li>Escribe <b class="t">Capacidad (%)</b> y <b class="t">Marchitez (%)</b> del suelo. Si dejas vacío el umbral, se calcula solo en el punto medio entre los dos. Debajo, una frase te dice con qué humedad el informe va a decir «Regar».</li>
+<li>Pulsa <b class="t">Guardar</b> y sigue con el próximo. Al terminar, <b class="t">Cerrar</b>, y genera el informe otra vez.</li></ol>
+<figure><img src="imagenes/tutorial_4_umbrales.png" width="1180" height="700" loading="lazy" alt="Ventana Equipos y umbrales con la ficha de un cuartel"></figure>
+<table><tr><th>Capacidad de campo</th><td>El agua que el suelo retiene después de drenar. Sobre ella, el agua sobra.</td></tr><tr><th>Punto de marchitez</th><td>Bajo él, la planta ya no puede sacar agua.</td></tr><tr><th>Umbral de riego</th><td>Donde conviene regar. Si tu asesor te dio un valor, escríbelo: manda sobre el cálculo automático.</td></tr><tr><th>Presión mínima</th><td>El aviso de presión baja salta bajo 1 bar. Cámbialo si tu sector trabaja con menos, o escribe 0 para apagarlo.</td></tr></table>
+<p>El gotero, el Kc, la presión mínima y los sensores están en <b class="t">Más datos ▾</b>.</p>
+<div class="n"><p>Los valores de capacidad y marchitez dependen de tu suelo. Si no los conoces, pídelos a tu asesor o a un laboratorio: con valores inventados, el informe aconseja mal.</p></div>
+</section>
+
+<section id="visual"><h2><i>5</i>Lee el informe visual</h2>
+<p>Empieza por aquí. Arriba está la conclusión y después los cuarteles, <b>ordenados del más urgente al que está bien</b>, cada uno con su motivo.</p>
+<figure><img src="imagenes/tutorial_8_visual.png" width="900" height="1180" loading="lazy" alt="Informe visual: un cuartel para regar, otro que se acerca al umbral, y los gráficos del primero"></figure>
+<table><tr><th><span class="t">Regar con urgencia</span></th><td>La humedad está en la marchitez o más abajo, o el suelo está extremadamente seco.</td></tr><tr><th><span class="t">Regar</span></th><td>La humedad está bajo el umbral.</td></tr><tr><th><span class="t">Regar pronto</span></th><td>Todavía está sobre el umbral, pero al ritmo actual lo alcanza en unos 2 días o menos, contados desde la última lectura.</td></tr><tr><th><span class="t">En rango</span></th><td>No hace falta regar por ahora.</td></tr><tr><th><span class="t">Exceso de agua</span></th><td>Está sobre la capacidad de campo.</td></tr><tr><th><span class="t">Falta el umbral</span></th><td>Completa los valores del paso 4.</td></tr><tr><th><span class="t">Revisar sonda</span></th><td>La lectura no parece real: revisa la sonda y el cable en terreno.</td></tr></table>
+<p>En el gráfico, las líneas punteadas son la capacidad, el umbral y la marchitez. Lo normal es ver la curva subir con cada riego y bajar de a poco. Si la sonda profunda nunca sube, el riego no está llegando hasta abajo. En el celular, toca un gráfico para ver el valor de esa hora.</p>
+<p>Si un equipo dejó de enviar datos hace días, el informe lo dice arriba y en su ficha: lo que ves de ese cuartel vale solo hasta la fecha que indica.</p>
+</section>
+
+<section id="excel"><h2><i>6</i>Lee el Excel</h2>
+<p>La primera hoja es el resumen, con una fila por cuartel: humedad a cada profundidad, tendencia de las últimas 72 horas, número de riegos, horas de riego, presión y avisos. <b>Haz clic en el nombre de un cuartel</b> para ir a su hoja. Si dos campos tienen cuarteles que se llaman igual, su pestaña dice también el campo: «Cuartel 1 - Fundo Sur». Excel admite 31 letras por pestaña: un nombre más largo se acorta con «…» y conserva lo que lo distingue. La tendencia queda vacía si no hay una lectura de hace unas 72 horas con qué comparar.</p>
+<figure><div class="x" tabindex="0" role="region" aria-label="Resumen del Excel, se desplaza hacia el lado"><img src="imagenes/tutorial_6_resumen.png" width="1709" height="127" loading="lazy" alt="Resumen del Excel con los dos cuarteles y sus avisos"></div><figcaption>Desliza la imagen hacia el lado para ver todas las columnas.</figcaption></figure>
+<p>La hoja de cada cuartel trae su ficha, el riego de los últimos 7 días y los gráficos. En «Notas visita» van los avisos de ese cuartel, uno por línea: presión baja, una sonda que dejó de enviar datos, un sensor de riego pegado. Las celdas amarillas son para ti: anota el riego que quieres programar cada día y el total se suma solo. Viene lista para imprimir en A4 horizontal.</p>
+<figure><img src="imagenes/tutorial_7_cuartel.png" width="1288" height="821" loading="lazy" alt="Hoja de un cuartel: ficha, programación semanal y gráficos de humedad, riego y presión"></figure>
+</section>
+
+<section id="enviar"><h2><i>7</i>Envíalo</h2>
+<ul><li><b>Por WhatsApp, en texto:</b> en el informe visual, pulsa <b class="t">Copiar resumen para WhatsApp</b> y pégalo en el chat. Si un cuartel tiene datos viejos, el texto dice hasta qué fecha llegan.</li>
+<li><b>Con gráficos:</b> adjunta el archivo <b>.html</b> del informe visual. Se abre en el celular o en el PC, sin internet.</li>
+<li><b>En PDF:</b> pulsa <b class="t">Imprimir o guardar PDF</b> y elige «Guardar como PDF».</li>
+<li><b>Para editar:</b> envía el Excel. Los gráficos son de Excel y se pueden cambiar.</li></ul>
+<figure><img src="imagenes/07_informe_visual_celular.png" width="300" height="540" loading="lazy" alt="El informe visual en un celular"></figure>
+</section>
+
+<section id="opciones"><h2>Opciones y Scholander</h2>
+<p>No hace falta tocar nada de esto para generar. Está en <b class="t">Más opciones ▾</b>, en el paso 2.</p>
+<ul><li><b class="t">Dónde guardar</b> es la carpeta de los informes. Cámbiala con <b class="t">Cambiar…</b>; <b class="t">Abrir salida</b> te la muestra.</li>
+<li><b class="t">Qué fechas mostrar</b> deja solo los últimos 7, 14, 21 o 30 días. Útil si descargas toda la temporada cada semana.</li>
+<li><b class="t">Elegir estilo…</b> cambia los colores de los gráficos de Excel. Compara las tres muestras y pulsa <b class="t">Usar este estilo</b>.</li>
+<li><b class="t">Hacer un Excel por cada campo (para enviarle a cada cliente solo lo suyo)</b> separa los informes si procesas varios campos juntos.</li>
+<li><b class="t">Mostrar la lluvia en todos los cuarteles del campo, aunque la mida uno solo</b> viene marcada; desmárcala si tus cuarteles están lejos entre sí.</li></ul>
+<figure><img src="imagenes/tutorial_9_opciones.png" width="1040" height="800" loading="lazy" alt="Más opciones abiertas: bomba Scholander, dónde guardar, qué fechas mostrar y estilo"></figure>
+<figure><img src="imagenes/tutorial_5_estilos.png" width="916" height="381" loading="lazy" alt="Ventana para comparar los tres estilos de gráficos"></figure>
+<h3>Bomba Scholander</h3>
+<p>Si mides potencial hídrico, deja tu planilla (Excel o CSV) en la misma carpeta de las descargas: el programa la reconoce y la usa sola. Si la tienes en otra parte, búscala con <b class="t">Elegir…</b> en <b class="t">Bomba Scholander</b>, dentro de las opciones. Necesita tres columnas: <b>Fecha</b>, <b>Cuartel</b> (o Serie) y <b>Potencial</b>. El nombre del cuartel debe ser el mismo que usa el equipo: si una medición no calza con ninguno, el programa te dice cuál. Si dos campos tienen un cuartel con el mismo nombre, agrega una columna <b>Campo</b> con el nombre que usas en el programa. Sirven bar y MPa. Las lecturas de bomba de tu planilla de visitas también se usan, con tu umbral, en los cuarteles que no estén en otra planilla; si ahí separas «901 - alto» y «901 - bajo», ponle al equipo el nombre completo. Con <b class="t">✕ Quitar</b> la sacas del informe; si estaba en la carpeta anterior, se quita sola al elegir otra.</p>
+</section>
+
+<section id="visita"><h2>Informe de visita</h2>
+<p>Para asesores que miden en terreno con sonda portátil de varillas y bomba. No necesita dataloggers.</p>
+<ol><li>Elige tu planilla «Informe de visita» con <b class="t">Elegir archivos…</b>, igual que cualquier descarga: una tabla por fundo, con humedad por estrata, Scholander y recomendación. Titula la visita con su fecha («Visita 14-dic») y cada columna de recomendación con su semana («15 al 21 dic»); si algo no se entiende, el programa te avisa.</li>
+<li>Genera. Sale un Excel con la <b>última visita</b>, lista para imprimir, y la <b>próxima</b>, por llenar.</li>
+<li>En terreno, anota en las celdas amarillas lo que leíste con las varillas cortas, las largas y la bomba en bar. La tabla se calcula sola.</li>
+<li>Escribe tu recomendación. La próxima vez, elige ese mismo Excel y el historial continúa. Si tienes la planilla en la carpeta de las descargas, copia ahí el Excel llenado: el programa te avisa si olvidas hacerlo.</li></ol>
+</section>
+
+<section id="sensores"><h2>Si cambias un sensor</h2>
+<p>El programa reconoce cada sensor por lo que mide, sin importar el puerto. Si detecta que en un puerto hay otro modelo, te lo avisa al terminar el informe, y en <b class="t">Equipos y umbrales</b> tú decides. Los botones aparecen solos cuando hay un cambio; si no, están en «Más datos».</p>
+<ul><li><b class="t">✔ Mantener siempre sensor nuevo</b> si de verdad lo cambiaste.</li><li><b class="t">Mantener sensor anterior</b> si la descarga trae mal el modelo.</li><li><b class="t">Cambiar manualmente…</b> para escribirlo tú.</li></ul>
+<p>Con <b class="t">Mantener siempre estos sensores</b> los dejas fijos por la temporada, y con <b class="t">Volver a detección automática</b> lo deshaces. Si no ves un equipo de otra carpeta, marca <b class="t">Ver también los anteriores</b>.</p>
+</section>
+
+<section id="licencia"><h2>Demo y licencia</h2>
+<p>La demo no vence y trae todas las funciones. Procesa hasta 2 cuarteles tuyos por informe y pone la marca «VERSIÓN DEMO». La venta aún no está abierta: entra a <b class="t">Licencia</b>, pulsa <b class="t">Pedir licencia</b> y deja tu correo para que te avisemos.</p>
+<p>Si ya tienes una, en esa misma ventana pégala o ábrela con <b class="t">Abrir archivo…</b>, y pulsa <b class="t">Activar licencia</b> con internet. Queda unida a ese PC. Si cambias de PC, actívala en el nuevo y usa <b class="t">Mover la licencia a este PC</b>. Si te piden la identificación de tu PC, es la que copia <b class="t">Copiar ID</b>. Si no hubo internet, conéctate y pulsa <b class="t">Reintentar</b>.</p>
+<h3>Actualizar</h3>
+<p>Cuando hay una versión nueva aparece <b class="t">Actualizar</b> arriba a la derecha. Púlsalo y el programa se renueva solo, sin perder tus equipos ni umbrales.</p>
+</section>
+
+<section id="problemas"><h2>Problemas frecuentes</h2>
+<details><summary>«No se pudo guardar porque está abierto en Excel»</summary><p>Cierra ese informe en Excel y vuelve a generar.</p></details>
+<details><summary>No encuentra mis archivos</summary><p>Revisa que la carpeta tenga los <b>.xlsx</b>, <b>.xls</b> o <b>.csv</b> tal como los bajaste. Si abriste uno en Excel y lo guardaste con cambios, descárgalo de nuevo.</p></details>
+<details><summary>Falta un cuartel en el informe</summary><p>En la demo entran 2 por informe, y al terminar te dice cuáles quedaron fuera. Para ver otros, usa <b class="t">Elegir archivos…</b> y marca solo los de esos cuarteles; si vienen en un .zip, descomprímelo antes. Si tienes licencia, pulsa <b class="t">Ver detalles ▾</b> para ver qué archivos se omitieron y por qué, o <b class="t">Ver registro completo</b> si la lista es larga.</p></details>
+<details><summary>Dice que un archivo «no se usó»</summary><p>Al lado está el motivo. Los más comunes: el archivo está vacío o dañado (descárgalo otra vez), o el <b>.zip</b> tiene contraseña (sácalo de ahí y elige los archivos). Los demás archivos sí entran al informe.</p></details>
+<details><summary>Dice que usó la ficha de otro equipo, o que dos la compartían</summary><p>Pasa cuando los archivos no traen número de serie y el nombre no deja claro de qué equipo son. Abre <b class="t">Equipos y umbrales</b> y revisa el nombre y los umbrales de ese cuartel.</p></details>
+<details><summary>«Configuración en uso»</summary><p>El antivirus, OneDrive o un respaldo está leyendo el archivo con tus campos y umbrales. No se ha perdido nada: espera un momento y pulsa «Reintentar».</p></details>
+<details><summary>Dice «Falta el umbral»</summary><p>Completa capacidad y marchitez en <b class="t">Equipos y umbrales</b>, como en el <a href="#umbrales">paso 4</a>, y genera otra vez.</p></details>
+<details><summary>El nombre o el campo de un equipo está mal</summary><p>Corrígelo en <b class="t">Equipos y umbrales</b>. Si son muchos, escribe parte del nombre en <b class="t">Buscar:</b>.</p></details>
+<details><summary>Quiero usarlo en otro PC</summary><p>Copia el programa y el archivo <b>config_loggers.json</b> que está a su lado: ahí van tus campos y umbrales. Si no está ahí, búscalo en <b>%LOCALAPPDATA%\RiegoUniversal</b>. La licencia se mueve aparte.</p></details>
+<details><summary>¿Mis datos se suben a internet?</summary><p>No. Tus archivos e informes se quedan en tu PC. El programa usa internet para buscar versiones nuevas, para comprobar tu licencia si tienes una, y para enviar un comentario o un reporte cuando tú lo decides. El detalle está en <b class="t">Privacidad</b>.</p></details>
+<details><summary>¿Cómo vuelvo a este tutorial?</summary><p>Pulsa <b class="t">Tutorial</b>, arriba a la derecha del programa: se abre en tu navegador. Si vas a terreno sin internet, imprime o guarda antes la <a href="guia-rapida.pdf">guía rápida en PDF</a>.</p></details>
+<details><summary>Otro problema</summary><p>Pulsa <b class="t">Enviar comentario</b> y cuéntanos qué pasó. Si dejas tu correo, te respondemos.</p></details>
+</section>
+
+<section id="novedades"><h2>Novedades</h2>
+<p>Lo que cambió en cada versión, de la más nueva a la más antigua.</p>
+<details open><summary>Versión 1.7.9, 24 de diciembre de 2026</summary><ul><li>En pantallas chicas con la letra agrandada, «Equipos y umbrales» muestra completos el campo y el cuartel de cada equipo.</li><li>La casilla «Ver también los anteriores» ya no se corta y dice cuántos equipos son.</li><li>Al preguntar el campo, los nombres largos se leen enteros.</li><li>Los enlaces de arriba a la derecha se ven completos en pantallas angostas.</li></ul></details>
+<details open><summary>Versión 1.7.8, 24 de diciembre de 2026</summary><ul><li>«Elegir estilo» cabe entera también en un segundo monitor más chico o con otra escala.</li><li>En el Excel, «← Volver a Resumen Ejecutivo» muestra la tabla desde la primera columna.</li><li>Las pestañas con nombres muy largos se acortan sin perder lo que distingue a un cuartel o campo de otro.</li><li>En «Equipos y umbrales», la casilla para ver los equipos anteriores ya no se corta en pantallas chicas.</li><li>En la versión demo, cada hoja dice que es una demo.</li></ul></details>
+<details><summary>Versión 1.7.7, 24 de diciembre de 2026</summary><ul><li>Si dos campos tienen cuarteles que se llaman igual, la pestaña de cada uno en el Excel dice de qué campo es.</li><li>En pantallas con las letras agrandadas, las casillas de marcar y las flechas de las listas también se ven más grandes.</li></ul></details>
+<details><summary>Versión 1.7.6, 24 de diciembre de 2026</summary><ul><li>El informe visual también ordena por número los cuarteles que están igual de secos: Cuartel 1, 2, 10.</li><li>Con más de 2 cuarteles, la versión demo muestra los dos primeros: el 1 y el 2.</li></ul></details>
+<details><summary>Versión 1.7.5, 24 de diciembre de 2026</summary><ul><li>Los cuarteles salen en orden de número en los informes y en las listas: Cuartel 1, 2, 3… 10.</li><li>Con cientos de equipos nuevos, escribir el nombre del campo ya no va lento.</li></ul></details>
+<details><summary>Versión 1.7.4, 24 de diciembre de 2026</summary><ul><li>Antes de aceptar las condiciones de uso puedes leer el texto completo.</li><li>Con cientos de equipos nuevos, la ventana que pregunta el campo se abre en la misma pantalla que el programa.</li></ul></details>
+<details><summary>Versión 1.7.3, 24 de diciembre de 2026</summary><ul><li>Si eliges por error la descarga de un equipo como planilla de la bomba, el programa te lo dice y ese equipo sigue en el informe.</li><li>Si un número o una profundidad está mal escrito, el aviso nombra la casilla que hay que corregir. Escribir «30 %» también sirve.</li><li>Al cambiar o quitar la planilla de la bomba, el resumen de lo encontrado se actualiza enseguida.</li><li>Avisa si dos equipos quedan con el mismo nombre.</li><li>Cerrar un comentario ya escrito pregunta antes de perderlo.</li><li>En Excel, las flechas de filtro ya no tapan los títulos, y el informe de un solo campo lleva su nombre en el título.</li></ul></details>
+<details><summary>Versión 1.7.2, 24 de diciembre de 2026</summary><ul><li>Si el informe es de un solo campo, el archivo lleva su nombre: así puedes tener abiertos en Excel los de dos campos. Donde ya había un informe consolidado, se sigue reemplazando ese.</li><li>Las fechas de los gráficos quedan una por día exacto.</li><li>Girar la rueda del mouse sobre una lista cerrada ya no cambia lo que elegiste.</li><li>La ruta que escribes a mano se lee al pasar a la casilla siguiente, sin tener que pulsar Enter.</li><li>Las ventanas se abren en la misma pantalla que el programa.</li><li>La actualización espera bien a que el programa se cierre y, si no puede instalarse, vuelve a abrir la versión que tenías.</li></ul></details>
+<details><summary>Versión 1.7.1, 24 de diciembre de 2026</summary><ul><li>Si un cuartel se queda sin su medición de la bomba, el programa dice cuál y por qué.</li><li>Las lecturas de tu planilla de visitas se usan en los cuarteles que no están en la planilla de la bomba.</li><li>Al elegir otra carpeta, se deja de usar la planilla de la bomba que era de la carpeta anterior.</li><li>Avisa si la planilla de la bomba que elegiste es más antigua que las visitas de la carpeta.</li><li>Dos campos con un equipo EM50 del mismo nombre ya no comparten la ficha que venía de versiones anteriores.</li></ul></details>
+<details><summary>Versión 1.7.0, 24 de diciembre de 2026</summary><ul><li>Más fácil de usar: la ventana queda en dos pasos. Eliges la carpeta o los archivos, el programa te dice cuántos equipos encontró y de qué fechas, y generas. Lo demás está en «Más opciones».</li><li>El nombre del campo se escribe una sola vez y vale para todos los equipos. Si usas una carpeta por campo, lo propone solo, aunque adentro haya una por semana.</li><li>Puedes elegir varios archivos a la vez, y la planilla de la bomba Scholander que esté junto a tus descargas se usa sola.</li><li>Dos campos con cuarteles del mismo nombre ya no se mezclan, tampoco en las lecturas de la bomba.</li><li>Los equipos EM50 y los archivos sin número de serie conservan su nombre y sus umbrales aunque la carpeta cambie cada semana.</li><li>Avisa si un sensor de riego quedó marcando siempre, si una sonda dejó de enviar datos y si alguna medición quedó fuera del informe.</li><li>«Equipos y umbrales» explica cada umbral con una frase y ya no pierde lo que escribiste sin guardar.</li><li>Se corrigieron muchos casos raros al leer, generar y actualizar; cuando algo falta, el programa dice qué hacer.</li></ul></details>
+<details><summary>Versión 1.6.7, 23 de diciembre de 2026</summary><p>«Cambiar…» y «Elegir…» abren en la carpeta que ya tenías escrita, no en Documentos. Si no hay datos que informar, no queda ninguna carpeta de salida vacía, aunque la ruta tuviera varias carpetas por crear.</p></details>
+<details><summary>Versión 1.6.6, 23 de diciembre de 2026</summary><p>Si cambió un sensor, el aviso final dice en qué cuarteles. Los nombres de archivo conservan la ñ y las tildes. Las muestras de estilos dibujan la leyenda donde sale en el Excel. Un archivo vacío se avisa como vacío, y ya no queda una carpeta de salida vacía cuando no hay datos.</p></details>
+<details><summary>Versión 1.6.5, 23 de diciembre de 2026</summary><p>«Ver detalles» muestra el registro también con la ventana chica: antes solo se veía el título, aunque se bajara del todo.</p></details>
+<details><summary>Versión 1.6.4, 23 de diciembre de 2026</summary><p>Dos detalles al usar el teclado: Tab pasa por «Ver un ejemplo» antes que por «Equipos y umbrales», como se ven en pantalla, y al volver al primer equipo de la lista se ven también sus títulos.</p></details>
+<details><summary>Versión 1.6.3, 23 de diciembre de 2026</summary><p>Al recorrer con Tab, la lista de equipos y la ventana principal se desplazan solas para mostrar dónde estás. En «Equipos y umbrales», los decimales se muestran con coma y se nota mejor cuándo la tabla está seleccionada.</p></details>
+<details><summary>Versión 1.6.2, 23 de diciembre de 2026</summary><p>La tecla Tab ahora recorre cada ventana en el orden en que se lee, de arriba abajo y de izquierda a derecha: «Licencia», «Privacidad», «Enviar comentario», «Equipos y umbrales» y «Elegir estilo…».</p></details>
+<details><summary>Versión 1.6.1, 23 de diciembre de 2026</summary><p>Mejoras al usar el programa con el teclado: al cancelar «Pedir licencia» vuelves a la ventana «Licencia», y en «Elegir estilo…» basta un Tab para llegar a los botones y las flechas cambian de estilo.</p></details>
+<details><summary>Versión 1.6.0, 23 de diciembre de 2026</summary><p>Nuevo enlace «Tutorial», arriba a la derecha, que abre la guía paso a paso en tu navegador. En la página hay además una guía rápida en PDF, de una hoja, para imprimir. En el resumen de Excel, la lista de sensores se ve completa aunque ocupe dos líneas, y con la ventana chica ya no se cortan el período ni el estilo.</p></details>
+<details><summary>Versión 1.5.0, 23 de diciembre de 2026</summary><p>Nuevo botón «Ver un ejemplo»: abre un informe completo con datos inventados, para conocer el programa sin tener archivos a mano. Muestra un cuartel para regar, uno que se acerca al umbral, uno con exceso de agua y uno en rango, y no cambia tus equipos ni tus umbrales. Además, cuando un equipo mide riego y lluvia, el título del gráfico de Excel nombra los dos.</p></details>
+<details><summary>Versión 1.4.5, 23 de diciembre de 2026</summary><p>Corregido: al imprimir o guardar en PDF el informe visual, los números largos de los gráficos salen completos, con su signo, y las etiquetas ya no tapan el nombre del cuartel. En Excel, la lluvia y el riego tienen colores distintos y los gráficos se titulan mejor en equipos sin sensor de riego y en el de agua HYDROS 21. El resumen para WhatsApp incluye la tensión del suelo.</p></details>
+<details><summary>Versión 1.4.4, 22 de diciembre de 2026</summary><p>Corregido: en equipos con pluviómetro y sin sensor de riego, el gráfico de Excel ahora dice «Lluvia» y no «Riego». La conductividad del agua (HYDROS 21) ya no se titula como salinidad del suelo. La tensión del suelo se redondea igual en todo el informe.</p></details>
+<details><summary>Versión 1.4.3, 22 de diciembre de 2026</summary><p>Mejoras para sondas que miden la tensión del suelo: el resumen muestra la tensión y avisa si el suelo está extremadamente seco, y el gráfico ya no dibuja una línea plana cuando la lectura se sale de escala. Con cuatro o más temperaturas de suelo, cada una tiene su color. Los gráficos se titulan según lo que mide el equipo.</p></details>
+<details><summary>Versión 1.4.2, 22 de diciembre de 2026</summary><p>Corregido: la presión del aire que mide el equipo ya no se toma como presión de riego. Las lecturas de tensión en suelo muy seco ya no se pierden. La sonda TEROS 54 muestra sus profundidades (15, 30, 45 y 60 cm). Nombres en español para la estación ATMOS 41 y el sensor de agua HYDROS 21.</p></details>
+<details><summary>Versión 1.4.1, 22 de diciembre de 2026</summary><ul><li>Informe de visita: elige tu planilla de visitas y el programa arma la última visita, lista para imprimir, y la próxima, lista para llenar.</li><li>Las lecturas de terreno se anotan tal como las tomas (varillas cortas y largas, y bomba en bar) y la tabla se calcula sola.</li><li>Avisa si una hoja se copió sin llenar, si la columna de la visita anterior no coincide con lo medido ese día y qué cuarteles quedaron sin lecturas.</li></ul></details>
+<details><summary>Versión 1.3.1, 22 de diciembre de 2026</summary><ul><li>«Pedir licencia» y «Enviar comentario» se abren listos para escribir.</li><li>La tecla Tab ya no queda atrapada en los cuadros de texto.</li><li>Demo gratis: sin licencia, el programa genera informes de hasta 2 cuarteles, con marca de agua. Si ya tienes licencia, para ti nada cambia.</li></ul></details>
+</section>
+
+<div class="z"><a class="b" href="https://github.com/Greciant/riego-universal/releases/latest/download/ProcesadorRiegoUniversal_Windows.exe">Descargar la demo gratis</a><small><a href="./">Volver a la página principal</a></small></div>
+</main>
+<footer>El programa ordena y grafica lo que miden tus sensores; no reemplaza el criterio de un asesor agrónomo. Programa independiente, no afiliado a METER Group. METER, ZL6, EM50 y ZENTRA son marcas de sus dueños.</footer>
+</body></html>
