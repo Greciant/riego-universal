@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo pasar los datos del ZL6 y EM50 a Excel, paso a paso</title>
+<meta name="description" content="Baja en Excel los datos de tus dataloggers METER desde ZENTRA Cloud, ZENTRA Utility o ECH2O Utility, abre bien el CSV y saca los códigos de error.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#060a13"><link rel="canonical" href="https://greciant.github.io/riego-universal/zl6-a-excel.html"><link rel="icon" href="imagenes/logo.png">
+<meta property="og:type" content="article"><meta property="og:url" content="https://greciant.github.io/riego-universal/zl6-a-excel.html"><meta property="og:title" content="Cómo pasar los datos del ZL6 a Excel"><meta property="og:description" content="Desde ZENTRA Cloud, ZENTRA Utility o ECH2O Utility, paso a paso."><meta property="og:image" content="https://greciant.github.io/riego-universal/imagenes/tarjeta_social.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#060a13;color:#d3deeb;font:18px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:860px;margin:auto;padding:0 22px}
+.l{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:19px;color:#fff;text-decoration:none;margin-top:28px}
+h1{font-size:clamp(36px,7vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:750;color:#fff;margin:38px 0 16px;text-wrap:balance}
+a{color:#6ee7b7}a:focus-visible,summary:focus-visible,.h:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.b{display:inline-block;background:#6ee7b7;color:#04261b;font-weight:750;font-size:19px;text-decoration:none;white-space:nowrap;padding:15px 30px;border-radius:40px;margin-top:26px}.b:hover{background:#a7f3d0}
+small,.r{display:block;margin-top:14px;font-size:15px;color:#9fb0c5}
+nav{margin:34px 0 0;padding:22px 26px;border:1px solid #ffffff1f;border-radius:18px}nav b{color:#fff}nav ul{columns:2;column-gap:34px;list-style:none;padding:0;margin-top:8px}nav li{break-inside:avoid;margin:0;padding:5px 0}
+section{scroll-margin-top:16px;padding-top:64px}
+h2{font-size:clamp(26px,4.6vw,36px);letter-spacing:-.02em;line-height:1.2;color:#fff;margin-bottom:16px}h2 i{font-style:normal;color:#6ee7b7;margin-right:.4em}
+h3{font-size:20px;color:#fff;margin:30px 0 6px}p+p,ul+p,ol+p{margin-top:14px}table+p,figure+p{margin-top:22px}
+ol,ul{padding-left:24px;margin-top:12px}li{margin:9px 0;padding-left:4px}li::marker{color:#6ee7b7;font-weight:700}
+b{color:#fff}.t{font-weight:600;background:#ffffff17;border-radius:6px;padding:0 7px;display:inline-block;line-height:1.45}
+figure{margin-top:26px}img{display:block;max-width:100%;height:auto}figure img{border-radius:12px;box-shadow:0 0 0 1px #ffffff24}
+figcaption{margin-top:10px;font-size:15px;color:#9fb0c5}
+.n{margin-top:22px;padding:16px 20px;border-left:3px solid #6ee7b7;background:#10b98117;border-radius:0 12px 12px 0}
+.d{width:100%;border-collapse:collapse;margin-top:18px;font-size:17px}.d th,.d td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid #ffffff1a}.d th{color:#fff;font-weight:650;width:31%}
+.h{overflow-x:auto;border-radius:12px;background:#fff}.h table{width:100%;min-width:540px;border-collapse:collapse;color:#0f172a;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.h th,.h td{padding:9px 12px;border:1px solid #d5dde7;text-align:left;font-weight:400}.h thead th,.h tbody th{background:#e9eef4;color:#4b5b73;text-align:center;font-size:13px}.h .c td{background:#f1f8f5;font-weight:600}.h .m{background:#fde2e0;color:#8a1c14;font-weight:650}
+.f{margin-top:18px;padding:18px 22px;border-radius:12px;background:#ffffff0f;color:#fff;font-size:19px;font-weight:600;text-wrap:balance}code{font:600 .92em ui-monospace,"Cascadia Mono",Consolas,monospace;color:#fff;background:#ffffff17;border-radius:6px;padding:2px 7px;overflow-wrap:anywhere}
+details{border-bottom:1px solid #ffffff1f;padding:15px 0}summary{cursor:pointer;color:#fff;font-weight:650}details>:not(summary){margin-top:10px}
+footer{border-top:1px solid #ffffff1f;margin-top:64px;padding:26px 22px 44px;font-size:14px;color:#93a5bc}
+@media(max-width:620px){nav ul{columns:1}.d th,.d td{display:block;width:auto;padding:0}.d th{padding-top:14px;border:0}.d td{padding-bottom:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body,header,main{background:#fff;color:#111}h1,h2,h3,b,th,summary,.f,code{color:#000}.b,nav{display:none}}
+</style></head>
+<body>
+<header><a class="l" href="./"><img src="imagenes/logo.png" width="38" height="38" alt="">Riego Universal</a>
+<h1>Cómo pasar los datos del ZL6 a Excel</h1>
+<p>Para dataloggers METER ZL6 y EM50. Primero, cómo hacerlo a mano solo con Excel. Al final, un programa que lo hace por ti.</p>
+<div class="n"><p><b>Lo más corto:</b> en ZENTRA Cloud 2.0 entra a <b class="t">Devices</b>, pulsa los tres puntos del equipo, elige <b class="t">Download</b>, marca <b class="t">Excel</b> y pulsa <b class="t">Request Data</b>. Si puedes elegir, baja Excel y no CSV: te ahorras el paso 2.</p></div>
+<nav aria-label="Contenido"><b>Contenido</b><ul>
+<li><a href="#bajar">1. Baja los datos</a></li><li><a href="#abrir">2. Abre bien el CSV</a></li><li><a href="#partes">3. Reconoce qué trae</a></li><li><a href="#errores">4. Saca los errores</a></li><li><a href="#suelo">5. Compáralo con tu suelo</a></li><li><a href="#programa">O deja que lo haga el programa</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li></ul></nav>
+</header>
+<main>
+
+<section id="bajar"><h2><i>1</i>Baja los datos</h2>
+<h3>Desde ZENTRA Cloud 2.0</h3>
+<ol><li>En el menú, entra a <b class="t">Devices</b>.</li>
+<li>Pulsa los tres puntos de tu equipo y elige <b class="t">Download</b>.</li>
+<li>Marca los equipos en <b class="t">Devices</b> y las fechas en <b class="t">Period</b>.</li>
+<li>En <b class="t">File type</b> elige <b class="t">Excel</b> y pulsa <b class="t">Request Data</b>. Cuando el archivo esté listo, pulsa <b class="t">Download</b>.</li></ol>
+<p>Si vas a trabajarlo a mano, en <b class="t">Date &amp; Time Format</b> puedes elegir <b class="t">First row only</b>: junta los títulos en una sola fila y es más cómodo para filtrar. Si lo vas a pasar por Riego Universal, deja <b class="t">First three rows</b>, como viene.</p>
+<p class="r">Los nombres van en inglés, como en la ayuda de METER. Si usas ZENTRA Cloud en español, pueden cambiar.</p>
+<h3>Por otro camino</h3>
+<table class="d"><tbody>
+<tr><th scope="row">ZENTRA Cloud 1.0</th><td>Pulsa el ícono de descarga del menú, elige Excel, los equipos y el período, y pulsa <b class="t">Request Data</b>. Con el período «All» solo entrega CSV.</td></tr>
+<tr><th scope="row">ZENTRA Utility, con cable</th><td>En el computador, conecta el equipo y pulsa <b class="t">Download</b>: baja lo nuevo desde la última vez. Para bajar todo, usa el menú <b class="t">Data</b> y <b class="t">Download All</b>. Es gratis y no pide suscripción. Desde el celular no crea un archivo: sube los datos a ZENTRA Cloud.</td></tr>
+<tr><th scope="row">EM50, con ECH2O Utility</th><td>Conecta el EM50, elige su puerto, pulsa <b class="t">Connect</b> y después <b class="t">Download</b>. Al guardar, elige <b>.xls</b>: la primera hoja trae los valores listos y la segunda, los crudos.</td></tr></tbody></table>
+<p class="r">Pasos según METER: <a href="https://docs.zentracloud.io/l/en/article/a4awcqdxkd-data-logger-download">ZENTRA Cloud 2.0</a>, <a href="https://docs.zentracloud.io/l/en/article/km49fvmhgy-download-device-data">ZENTRA Cloud 1.0</a>, <a href="https://docs.zentracloud.io/l/en/article/3vfi22ix67-zentra-utility">ZENTRA Utility</a> y el <a href="https://publications.metergroup.com/Manuals/13453_Em50_Pages.pdf">manual del EM50</a>.</p>
+</section>
+
+<section id="abrir"><h2><i>2</i>Abre bien el CSV</h2>
+<p>El archivo Excel se abre con doble clic y puedes pasar al paso 3. El CSV separa las columnas con comas y los decimales con punto. En un computador con coma decimal, como se usa en Chile, puede quedar todo apretado en la primera columna. Se arregla así:</p>
+<ol><li>Selecciona esa columna y entra a <b class="t">Datos</b> y <b class="t">Texto en columnas</b>.</li>
+<li>Elige que el texto está delimitado y marca <b class="t">Coma</b>.</li>
+<li>En el último paso abre las opciones avanzadas, pon el punto como separador decimal y pulsa <b class="t">Finalizar</b>.</li></ol>
+<p>Después revisa dos cosas: que 0.285 no se haya convertido en 285, y que el 5 de diciembre no aparezca como 12 de mayo. Si la fecha salió cambiada, repite y elige en ese último paso el orden en que viene.</p>
+<p class="r">Más detalle en la ayuda de Microsoft: <a href="https://support.microsoft.com/es-es/excel/get-started/split-text-into-different-columns-with-the-convert-text-to-columns-wizard">texto en columnas</a> y <a href="https://support.microsoft.com/es-es/excel/text-import-wizard">separador decimal y fechas</a>.</p>
+</section>
+
+<section id="partes"><h2><i>3</i>Reconoce qué trae</h2>
+<p>Las tres primeras filas son los títulos: el puerto, el sensor y la medida con su unidad. De ahí para abajo, cada fila es una lectura.</p>
+<figure><div class="h" tabindex="0" role="region" aria-label="Ejemplo de una descarga"><table>
+<thead><tr><th scope="col"></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody>
+<tr class="c"><th scope="row">1</th><td>z6-00001</td><td>Port 1</td><td>Port 1</td><td>Port 5</td></tr>
+<tr class="c"><th scope="row">2</th><td></td><td>TEROS 11</td><td>TEROS 11</td><td>ECRN-100</td></tr>
+<tr class="c"><th scope="row">3</th><td>Timestamp</td><td>m³/m³ Water Content</td><td>°C Soil Temperature</td><td>mm Precipitation</td></tr>
+<tr><th scope="row">4</th><td>05-12-2026 13:00</td><td>0,285</td><td>18,4</td><td>0</td></tr>
+<tr><th scope="row">5</th><td>05-12-2026 14:00</td><td class="m">65534</td><td class="m">65534</td><td>0</td></tr>
+<tr><th scope="row">6</th><td>05-12-2026 15:00</td><td>0,283</td><td>18,9</td><td>0</td></tr></tbody></table></div>
+<figcaption>Datos inventados. En rojo, un sensor que no respondió a las 14:00.</figcaption></figure>
+<p>Si el archivo trae varias hojas, los datos listos están en la que empieza con «Processed». Puede haber más de una si cambió la configuración del equipo, y entonces hay que juntarlas. «Raw» son los valores crudos y «Metadata», la ficha del equipo.</p>
+<p>Si el título de la hora dice una zona, como «Timestamp (America/Santiago)», usa la misma en todas tus descargas.</p>
+</section>
+
+<section id="errores"><h2><i>4</i>Saca los errores</h2>
+<p>Cuando un sensor falla, puede venir un código en lugar de la medida. Bórralos antes de graficar: un solo 65534 echa a perder el promedio.</p>
+<table class="d"><tbody>
+<tr><th scope="row">De 65528 a 65540</th><td>Son códigos de error de METER. El 65533 y el 65534 suelen ser un sensor desconectado o un cable dañado.</td></tr>
+<tr><th scope="row">#N/A o ***</th><td>En el EM50, una lectura fuera de lo esperado. Puede ser un sensor desconectado o dañado.</td></tr>
+<tr><th scope="row">Valores imposibles</th><td>Como −9999, o una humedad sobre 100 %. No son medidas.</td></tr></tbody></table>
+<p>Para borrarlos de una vez, usa <b class="t">Inicio</b>, <b class="t">Buscar y seleccionar</b> y <b class="t">Reemplazar</b>: busca el código, deja vacío el reemplazo y pide que coincida toda la celda. Después, revisa ese sensor en terreno.</p>
+<p class="r">Según METER: <a href="https://docs.zentracloud.io/l/en/article/jp2208j72w-table-value-error-codes">códigos de error</a> y <a href="https://docs.zentracloud.io/l/en/article/wh80t4dwmi-em50-troubleshooting-guide">problemas del EM50</a>.</p>
+</section>
+
+<section id="suelo"><h2><i>5</i>Compáralo con tu suelo</h2>
+<p>La humedad viene en m³/m³: 0,285 es 28,5 %. Ese número dice poco hasta compararlo con tu suelo. Esta cuenta muestra qué parte del agua útil queda:</p>
+<p class="f">(humedad − marchitez) ÷ (capacidad de campo − marchitez)</p>
+<p>Con marchitez 14 %, capacidad de campo 30 % y humedad 22 %, da 8 ÷ 16 = 0,5: queda la mitad. En Excel, si la humedad está en la celda B4 tal como viene, es <code>=(B4*100-14)/(30-14)</code></p>
+<p>Repítelo por profundidad y por cuartel, y haz un gráfico de líneas con la hora abajo. Cuándo regar depende además del cultivo, el clima y tu equipo de riego: decídelo con tu asesor.</p>
+</section>
+
+<section id="programa"><h2>O deja que lo haga el programa</h2>
+<p>Riego Universal lee la carpeta con tus descargas, tal como las bajaste, y arma un Excel con un resumen, gráficos de cada cuartel y un informe para el celular. Anotas una sola vez la capacidad y la marchitez de cada suelo, y los cuarteles salen ordenados por cuál regar primero.</p>
+<figure><img src="imagenes/06_informe_visual.png" width="1180" height="1240" loading="lazy" alt="Informe con cuatro cuarteles ordenados: uno para regar, uno que se acerca al umbral, uno con exceso de agua y uno en rango"><figcaption>Informe hecho por el programa, con datos inventados.</figcaption></figure>
+<a class="b" href="https://github.com/Greciant/riego-universal/releases/latest/download/ProcesadorRiegoUniversal_Windows.exe">Descargar la demo gratis</a>
+<small>Para Windows 10 y 11 de 64 bits, con hasta 2 cuarteles por informe. Tus archivos no salen de tu PC. <a href="tutorial.html">Cómo usarlo, con imágenes</a>.</small>
+<div class="n"><p>Lee los archivos de ZENTRA Cloud y ZENTRA Utility, y el <b>.xls</b> del EM50. ZENTRA Cloud 2.0 es nueva: si una descarga no se lee, cuéntanos desde el programa con <b class="t">Enviar comentario</b>.</p></div>
+</section>
+
+<section id="preguntas"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Puedo bajar todo el historial de una vez?</summary><p>Sí. En ZENTRA Cloud 2.0, el período es «All Data». <a href="https://docs.zentracloud.io/l/en/article/dpas1gauha-zentra-cloud-2-0-frequently-asked-questions-faq">Según METER</a>, guarda 2,5 años de datos sin agrupar, así que conviene respaldar cada temporada.</p></details>
+<details><summary>¿Se borran los datos del equipo al bajarlos?</summary><p>No. El ZL6 los guarda hasta llenar su memoria, y después reemplaza los más antiguos.</p></details>
+<details><summary>Tengo un ZL6 Basic o un EM50, ¿me sirve ZENTRA Cloud 2.0?</summary><p>No, no los admite. El ZL6 Basic se baja con ZENTRA Utility y el EM50, con ECH2O Utility, conectados al computador.</p></details>
+<details><summary>¿Por qué no puedo descargar en ZENTRA Cloud?</summary><p>En la 2.0, quien tiene el rol «Viewer» no puede bajar datos. Pídele a quien administra la organización que te cambie el rol.</p></details>
+</section>
+
+</main>
+<footer>Guía escrita en diciembre de 2026 con la ayuda pública de METER y de Microsoft; los menús pueden cambiar. No reemplaza el criterio de un asesor agrónomo. Riego Universal es un programa independiente, no afiliado a METER Group ni a Microsoft. METER, ZL6, EM50, TEROS, ZENTRA y Excel son marcas de sus dueños.</footer>
+</body></html>
